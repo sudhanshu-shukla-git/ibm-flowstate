@@ -21,6 +21,8 @@ This repository contains a complete guide to using FlowState for time series for
 
 ### Platform-Specific Setup
 
+> **⚠️ Important**: For best compatibility with FlowState, **clone and install from the granite-tsfm repository** rather than using pre-built wheels. Follow the setup instructions below for your platform.
+
 #### macOS/Linux
 ```bash
 # Create virtual environment
@@ -43,7 +45,13 @@ python -m venv .venv --prompt (flowstate)
 # Activate environment
 .venv\Scripts\activate
 
-# Install dependencies
+# Upgrade pip (recommended)
+python -m pip install --upgrade pip
+
+# Clone the granite-tsfm repository
+git clone https://github.com/ibm-granite/granite-tsfm.git
+
+# Install dependencies from the cloned repository
 cd granite-tsfm
 pip install -e .
 pip install matplotlib
@@ -51,12 +59,15 @@ pip install matplotlib
 
 #### Databricks
 ```python
-%pip install granite-tsfm --quiet
+# Step 1: Clone the granite-tsfm repository
+%sh cd /Workspace && git clone https://github.com/ibm-granite/granite-tsfm.git
+
+# Step 2: Install from the cloned repository
+%pip install -e /Workspace/granite-tsfm --quiet
 %pip install matplotlib ipywidgets --quiet
 dbutils.library.restartPython()
-```
 
-## 📚 Notebook Contents
+# Alternative (if above doesn't work):\n# Upload this notebook to Databricks workspace\n# Then in a cell, run:\n# %pip install granite-tsfm --quiet\n# %pip install matplotlib ipywidgets --quiet\n# dbutils.library.restartPython()\n```\n\n### Why Clone the Repository?\n\nInstalling from the cloned repository in editable mode (`pip install -e .`) ensures:\n- ✅ **Latest code**: Access to latest bug fixes and features\n- ✅ **Consistency**: Same setup across all platforms (macOS, Windows, Databricks)\n- ✅ **Compatibility**: Avoids version mismatches between wheels and dependencies\n- ✅ **Development**: Easy to modify or debug the source code if needed\n\n**Direct package installation** (`pip install granite-tsfm`) works but may have version conflicts or miss recent updates.\n\n## 📚 Notebook Contents
 
 ### Part 1: Foundation Setup
 - Environment configuration
